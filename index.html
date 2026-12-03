@@ -148,6 +148,45 @@
 
   /* nav: selected tab text must contrast with its pill in both light and dark mode */
   .nav-pill a.active, .nav-pill a.nav-link.active{ color:var(--bg) !important; }
+
+  /* ---------- TOP BAR: name · links · date · live clock ---------- */
+  .topbar{ position:absolute; top:0; left:0; right:0; z-index:5; height:72px; display:flex; align-items:center;
+    border-bottom:1px solid var(--line); }
+  .topbar-in{ width:100%; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:0 clamp(20px,3vw,40px); }
+  .tb-name{ font-size:15px; font-weight:700; letter-spacing:-0.01em; color:var(--text); text-decoration:none; white-space:nowrap; }
+  .tb-name:hover{ opacity:.7; }
+  .tb-right{ display:flex; align-items:center; gap:6px; }
+  .tb-link{ width:34px; height:34px; display:grid; place-items:center; border-radius:50%; color:var(--text-secondary); transition:background .2s ease, color .2s ease; }
+  .tb-link:hover{ background:var(--surface-2); color:var(--text); }
+  .tb-link svg{ width:19px; height:19px; }
+  .tb-sep{ width:1px; height:18px; background:var(--line); margin:0 10px; }
+  .tb-time{ font-size:14px; font-weight:600; color:var(--text-secondary); font-variant-numeric:tabular-nums; white-space:nowrap; display:flex; gap:14px; }
+  .tb-date{ display:none; }
+  @media (min-width:1360px){ .tb-date{ display:inline; } }
+  @media (max-width:860px){
+    .topbar{ top:74px; height:48px; }
+    .tb-name{ font-size:14px; }
+    .tb-sep{ margin:0 6px; }
+    .tb-time{ font-size:13px; }
+  }
+  @media (max-width:400px){ .tb-link[data-extra]{ display:none; } .tb-sep{ margin:0 4px; } }
+
+  /* nav back at the top: centred between the header bar and the page title; glides up to the top edge on scroll */
+  .nav-pill{ top:var(--nav-top, 83px) !important; bottom:auto !important; }
+  .topbar{ top:0 !important; }
+
+  /* top bar slimmed to ~44px, same height as the viewer header strip */
+  .topbar, .topbar-in{ height:44px; }
+  @media (max-width:860px){ .topbar{ height:44px; } }
+  .tb-name{ font-size:14px; }
+  .tb-link{ width:30px; height:30px; }
+  .tb-link svg{ width:17px; height:17px; }
+  .tb-sep{ height:16px; }
+  .tb-time{ font-size:13px; }
+
+  /* card tags: plain text with bullet dividers instead of circled pills */
+@media (prefers-color-scheme: dark){
+@media (prefers-color-scheme: dark){
 </style>
 </head>
 <body>
@@ -156,6 +195,19 @@
   <a href="#top" class="active" data-spy="top">Work</a>
   <a href="#contact" data-spy="contact">Contact</a>
 </nav>
+<header class="topbar" aria-label="Site header">
+  <div class="topbar-in">
+    <a class="tb-name" href="#top">Yuliia Markovych</a>
+    <div class="tb-right">
+      <a class="tb-link" href="https://www.linkedin.com/in/yuliiamarkovych/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 11v5M8 8v.01M12 16v-5m0 2.2c0-1.3 1-2.2 2.3-2.2s2.2.9 2.2 2.4V16"/></svg></a>
+      <a class="tb-link" href="https://www.instagram.com/yuliia_markovych/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.3 6.7v.01"/></svg></a>
+      <a class="tb-link" data-extra href="https://t.me/JuliaMarkovych" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4L3 11l6 2.2L11 20l3-4 5 3.8L21 4z"/><path d="M9 13.2L21 4"/></svg></a>
+      <span class="tb-sep" aria-hidden="true"></span>
+      <span class="tb-time"><time id="tbDate" class="tb-date"></time><time id="tbTime"></time></span>
+    </div>
+  </div>
+</header>
+
 
 <header class="hero wrap" id="top">
   <div class="eyebrow">Portfolio</div>
@@ -267,6 +319,8 @@
   /* Neko cat settings (colours match the paper theme) */
   window.NekoCatConfig = {
     size: 1.5,
+    homeX: 0.075,   /* resting spot: left edge of the screen… */
+    homeY: 0.82,    /* …near the bottom, out of the way of the text */
     corner: "bottom-right",
     label: "You like cats?",
     pillBackground: "#ffffff",
@@ -654,6 +708,36 @@
     else start()
 })()
 
+</script>
+<script>
+  /* top bar: live date and clock in the visitor's local time */
+  (function(){
+    var d = document.getElementById('tbDate'), t = document.getElementById('tbTime'); if(!d || !t) return;
+    var wd = new Intl.DateTimeFormat('en-US',{weekday:'short'}), mo = new Intl.DateTimeFormat('en-US',{month:'short'});
+    var tf = new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit'}), last = '';
+    function tick(){
+      var n = new Date(), s = tf.format(n);
+      if(s === last) return; last = s;
+      d.textContent = wd.format(n)+', '+n.getDate()+' '+mo.format(n)+' '+n.getFullYear();
+      t.textContent = s; t.setAttribute('datetime', n.toISOString()); d.setAttribute('datetime', n.toISOString().slice(0,10));
+    }
+    tick(); setInterval(tick, 1000);
+  })();
+</script>
+<script>
+  /* nav pill: sits midway between the header bar and the hero title, then rises to the top as you scroll */
+  (function(){
+    var nav = document.querySelector('.nav-pill'), bar = document.querySelector('.topbar'), hero = document.querySelector('header.hero');
+    if(!nav || !hero) return;
+    function place(){
+      var bh = bar ? bar.offsetHeight : 44, nh = nav.offsetHeight;
+      var heroTop = hero.getBoundingClientRect().top + scrollY + parseFloat(getComputedStyle(hero).paddingTop);
+      var t0 = Math.max(bh + 12, bh + (heroTop - bh - nh)/2);
+      nav.style.setProperty('--nav-top', Math.max(12, t0 - scrollY) + 'px');
+    }
+    addEventListener('scroll', place, {passive:true}); addEventListener('resize', place); addEventListener('load', place);
+    place();
+  })();
 </script>
 </body>
 </html>
