@@ -117,12 +117,44 @@
 
   footer{ padding:60px 0 60px; text-align:center; }
   footer .fline{ font-size:13.5px; color:var(--text-secondary); font-weight:600; }
+
+  /* ---------- CONTACT / CV ---------- */
+  .contact{ padding:110px 0 30px; text-align:center; }
+  .contact .c-kicker{ font-size:13px; font-weight:700; color:var(--text-secondary); text-transform:uppercase; letter-spacing:.08em; margin-bottom:16px; }
+  .contact h2{ font-size:clamp(28px,4.6vw,46px); font-weight:800; letter-spacing:-0.02em; line-height:1.1; margin-bottom:16px; }
+  .contact p.c-sub{ color:var(--text-secondary); max-width:470px; margin:0 auto 34px; font-size:16.5px; font-weight:500; line-height:1.6; }
+  .contact-links{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+  .c-btn{
+    display:inline-flex; align-items:center; gap:9px; font-family:inherit; font-size:14.5px; font-weight:700;
+    padding:13px 20px; border-radius:999px; border:1px solid var(--line); background:var(--surface); color:var(--text);
+    text-decoration:none; transition:transform .25s cubic-bezier(.16,1,.3,1), border-color .2s ease, background .2s ease;
+  }
+  .c-btn:hover{ transform:translateY(-2px); border-color:var(--text-secondary); }
+  .c-btn:focus-visible{ outline:2px solid var(--text); outline-offset:3px; }
+  .c-btn.primary{ background:var(--text); color:var(--bg); border-color:var(--text); }
+  .c-btn svg{ width:17px; height:17px; flex:none; }
+  @media (max-width:560px){
+    .contact{ padding:80px 0 20px; }
+    .contact-links{ flex-direction:column; align-items:center; }
+    .c-btn{ width:100%; max-width:320px; justify-content:center; }
+  }
+
+
+
+  /* hero keeps the standard side padding (the .hero shorthand had zeroed it) */
+  .hero.wrap{ padding-left:32px; padding-right:32px; }
+  @media (max-width:640px){ .hero.wrap{ padding-left:20px; padding-right:20px; } }
+
+
+  /* nav: selected tab text must contrast with its pill in both light and dark mode */
+  .nav-pill a.active, .nav-pill a.nav-link.active{ color:var(--bg) !important; }
 </style>
 </head>
 <body>
 
 <nav class="nav-pill">
-  <a href="#top" class="active">Work</a>
+  <a href="#top" class="active" data-spy="top">Work</a>
+  <a href="#contact" data-spy="contact">Contact</a>
 </nav>
 
 <header class="hero wrap" id="top">
@@ -181,9 +213,35 @@
   </div>
 </section>
 
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="c-kicker">Contact</div>
+    <h2>Let's work together.</h2>
+    <p class="c-sub">Open to product design roles and collaborations. Grab my CV or find me on the channels below.</p>
+    <div class="contact-links">
+      <a class="c-btn primary" href="Yuliia_Markovych_UIUX_Designer_CV.pdf" download="Yuliia_Markovych_UIUX_Designer_CV.pdf">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>
+        Download CV
+      </a>
+      <a class="c-btn" href="https://www.linkedin.com/in/yuliiamarkovych/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 11v5M8 8v.01M12 16v-5m0 2.2c0-1.3 1-2.2 2.3-2.2s2.2.9 2.2 2.4V16"/></svg>
+        LinkedIn
+      </a>
+      <a class="c-btn" href="https://www.instagram.com/yuliia_markovych/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.3 6.7v.01"/></svg>
+        Instagram
+      </a>
+      <a class="c-btn" href="https://t.me/JuliaMarkovych" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4L3 11l6 2.2L11 20l3-4 5 3.8L21 4z"/><path d="M9 13.2L21 4"/></svg>
+        @JuliaMarkovych
+      </a>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
-    <div class="fline">Selected work · More case studies coming soon</div>
+    <div class="fline">Selected work · More projects available on request</div>
   </div>
 </footer>
 
@@ -193,7 +251,409 @@
     entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
   }, {threshold:0.1});
   reveals.forEach(el=>io.observe(el));
+
+  // nav highlight: Work / Contact
+  const spyLinks = document.querySelectorAll('.nav-pill a[data-spy]');
+  const contactEl = document.getElementById('contact');
+  function spy(){
+    const inContact = contactEl.getBoundingClientRect().top < window.innerHeight * 0.55;
+    spyLinks.forEach(a => a.classList.toggle('active', (a.dataset.spy === 'contact') === inContact));
+  }
+  window.addEventListener('scroll', spy, {passive:true});
+  spy();
 </script>
 
+<script>
+  /* Neko cat settings (colours match the paper theme) */
+  window.NekoCatConfig = {
+    size: 1.5,
+    corner: "bottom-right",
+    label: "You like cats?",
+    pillBackground: "#ffffff",
+    pillBorder: "#eeeeee",
+    labelColor: "#1d1d1f",
+    labelFont: "600 13.5px/1.2 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+    toggleOn: "#1d1d1f",
+    toggleOff: "#cccccc",
+    thumb: "#ffffff"
+  };
+</script>
+<script>
+/*!
+ * Neko Cat — a pixel cat that follows (or runs away from) the mouse.
+ * Standalone port of the NekoCat Framer component. No dependencies.
+ *
+ * Usage: put this before </body>, optionally with settings:
+ *   <script src="neko-cat.js" data-skin="white" data-corner="bottom-right"><\/script>
+ * or set window.NekoCatConfig = { ... } before the script loads.
+ * See the OPTIONS block below for every setting.
+ */
+(function () {
+    "use strict"
+    if (typeof window === "undefined" || window.__nekoCatLoaded) return
+    window.__nekoCatLoaded = true
+
+    // ---------- OPTIONS (all optional) ----------
+    var DEFAULTS = {
+        followByDefault: false, // start in "follow the cursor" mode
+        showToggle: true, // show the "You like cats?" switch
+        showLabel: true,
+        label: "You like cats?",
+        rememberChoice: true, // remember the switch in localStorage
+        speed: 10, // px per tick (10 ticks/sec)
+        fleeDistance: 120, // px: how close the cursor can get before the cat runs
+        fleeSpeed: 1.35, // multiplier on speed when fleeing
+        size: 1, // 0.75 … 4
+        zIndex: 999,
+        // Skin: "white" (classic), "black", "gray", "calico", "robot", "peach", "pink",
+        // "ghost", "rainbow", "orange", "neon", "spooky", ... (webneko.net folder names).
+        // Leave empty to use the classic oneko sprite sheet (one image, fastest).
+        skin: "",
+        sprite: "data:image/gif;base64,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",
+        resting: "sleep", // "sleep" | "sit"
+        clickable: true, // click the cat for a reaction
+        home: "", // CSS selector of an element the cat lives on (e.g. "#logo")
+        homeX: 0.5, // otherwise: home position as a fraction of the window width…
+        homeY: 0.5, // …and height
+        corner: "bottom-right", // where the switch sits
+        pillBackground: "#FFFFFF",
+        pillBorder: "#EEEEEE",
+        pillRadius: 999,
+        pillPadding: "8px 10px",
+        labelColor: "#000000",
+        labelFont: "500 14px/1.2 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+        toggleOn: "#000000",
+        toggleOff: "#CCCCCC",
+        thumb: "#FFFFFF",
+        shadow: true,
+        hideOnTouch: false, // hide everything on phones/tablets (no mouse there)
+    }
+
+    // ---------- read config ----------
+    var script = document.currentScript
+    var cfg = {}
+    var k
+    for (k in DEFAULTS) cfg[k] = DEFAULTS[k]
+    var user = window.NekoCatConfig || {}
+    for (k in user) cfg[k] = user[k]
+    if (script && script.dataset) {
+        for (k in script.dataset) {
+            if (!(k in DEFAULTS)) continue
+            var v = script.dataset[k]
+            var d = DEFAULTS[k]
+            cfg[k] = typeof d === "number" ? parseFloat(v) : typeof d === "boolean" ? v !== "false" : v
+        }
+    }
+
+    if (cfg.hideOnTouch && window.matchMedia && window.matchMedia("(hover: none)").matches) return
+
+    // ---------- sprites ----------
+    var FRAME = 32
+    var sheet = {
+        idle: [[-3, -3]], alert: [[-7, -3]], tired: [[-3, -2]],
+        sleeping: [[-2, 0], [-2, -1]],
+        scratchSelf: [[-5, 0], [-6, 0], [-7, 0]],
+        scratchWallN: [[0, 0], [0, -1]], scratchWallS: [[-7, -1], [-6, -2]],
+        scratchWallE: [[-2, -2], [-2, -3]], scratchWallW: [[-4, 0], [-4, -1]],
+        N: [[-1, -2], [-1, -3]], NE: [[0, -2], [0, -3]], E: [[-3, 0], [-3, -1]],
+        SE: [[-5, -1], [-5, -2]], S: [[-6, -3], [-7, -2]], SW: [[-5, -3], [-6, -1]],
+        W: [[-4, -2], [-4, -3]], NW: [[-1, 0], [-1, -1]],
+    }
+    var names = {
+        idle: ["still"], alert: ["alert"], tired: ["yawn"], sleeping: ["sleep1", "sleep2"],
+        scratchSelf: ["itch1", "itch2", "lickpaw"],
+        scratchWallN: ["nscratch1", "nscratch2"], scratchWallS: ["sscratch1", "sscratch2"],
+        scratchWallE: ["escratch1", "escratch2"], scratchWallW: ["wscratch1", "wscratch2"],
+        N: ["nrun1", "nrun2"], NE: ["nerun1", "nerun2"], E: ["erun1", "erun2"],
+        SE: ["serun1", "serun2"], S: ["srun1", "srun2"], SW: ["swrun1", "swrun2"],
+        W: ["wrun1", "wrun2"], NW: ["nwrun1", "nwrun2"],
+    }
+    var useSkin = Boolean(cfg.skin)
+    var frameUrl = function (n) { return "https://webneko.net/" + cfg.skin + "/" + n + ".gif" }
+    if (useSkin) {
+        var seen = {}
+        for (k in names) names[k].forEach(function (n) {
+            if (seen[n]) return
+            seen[n] = 1
+            new Image().src = frameUrl(n)
+        })
+    }
+
+    var px = FRAME * cfg.size
+
+    // ---------- build DOM ----------
+    var catEl = document.createElement("div")
+    catEl.setAttribute("aria-hidden", "true")
+    var cs = catEl.style
+    cs.position = "fixed"
+    cs.width = cs.height = px + "px"
+    cs.left = cs.top = "0px"
+    cs.zIndex = String(cfg.zIndex)
+    cs.imageRendering = "pixelated"
+    cs.backgroundRepeat = "no-repeat"
+    cs.pointerEvents = cfg.clickable ? "auto" : "none"
+    cs.cursor = cfg.clickable ? "pointer" : "default"
+    cs.willChange = "left, top"
+    if (useSkin) {
+        cs.backgroundSize = "100% 100%"
+    } else {
+        cs.backgroundImage = 'url("' + cfg.sprite + '")'
+        cs.backgroundSize = 8 * px + "px " + 4 * px + "px"
+    }
+
+    var following = cfg.followByDefault
+    var KEY = "neko-cat-follow-choice"
+    if (cfg.rememberChoice) {
+        try {
+            var saved = localStorage.getItem(KEY)
+            if (saved !== null) following = saved === "true"
+        } catch (e) {}
+    }
+
+    var toggleWrap, switchBtn, thumb
+    if (cfg.showToggle) {
+        toggleWrap = document.createElement("div")
+        var ws = toggleWrap.style
+        ws.position = "fixed"
+        ws.zIndex = String(cfg.zIndex)
+        ws.display = "flex"
+        ws.alignItems = "center"
+        ws.gap = cfg.showLabel ? "10px" : "0"
+        ws.background = cfg.pillBackground
+        ws.border = "1px solid " + cfg.pillBorder
+        ws.borderRadius = cfg.pillRadius + "px"
+        ws.padding = cfg.pillPadding
+        ws.boxShadow = cfg.shadow ? "0 10px 24px rgba(0,0,0,0.12)" : "none"
+        ws.boxSizing = "border-box"
+        var inset = "16px"
+        if (cfg.corner.indexOf("top") > -1) ws.top = inset; else ws.bottom = inset
+        if (cfg.corner.indexOf("left") > -1) ws.left = inset; else ws.right = inset
+
+        if (cfg.showLabel) {
+            var label = document.createElement("span")
+            label.textContent = cfg.label
+            label.style.color = cfg.labelColor
+            label.style.font = cfg.labelFont
+            label.style.letterSpacing = "-0.01em"
+            label.style.whiteSpace = "nowrap"
+            toggleWrap.appendChild(label)
+        }
+
+        switchBtn = document.createElement("button")
+        switchBtn.type = "button"
+        switchBtn.setAttribute("role", "switch")
+        switchBtn.setAttribute("aria-label", cfg.label)
+        var bs = switchBtn.style
+        bs.width = "44px"
+        bs.height = "24px"
+        bs.borderRadius = "999px"
+        bs.border = "none"
+        bs.position = "relative"
+        bs.cursor = "pointer"
+        bs.padding = "0"
+        bs.margin = "0"
+        bs.flexShrink = "0"
+        bs.transition = "background 0.2s ease"
+
+        thumb = document.createElement("span")
+        var ts = thumb.style
+        ts.width = ts.height = "18px"
+        ts.borderRadius = "50%"
+        ts.background = cfg.thumb
+        ts.position = "absolute"
+        ts.top = "3px"
+        ts.transition = "left 0.2s ease"
+        switchBtn.appendChild(thumb)
+        toggleWrap.appendChild(switchBtn)
+
+        switchBtn.addEventListener("click", function () { setFollowing(!following) })
+    }
+
+    function paintToggle() {
+        if (!switchBtn) return
+        switchBtn.setAttribute("aria-checked", String(following))
+        switchBtn.style.background = following ? cfg.toggleOn : cfg.toggleOff
+        thumb.style.left = following ? "23px" : "3px"
+    }
+
+    // ---------- state ----------
+    var mouse = { x: -9999, y: -9999 }
+    var home = { x: 0, y: 0 }
+    var pos = null
+    var behavior = "idle"
+    var frame = 0
+    var idleTime = 0
+    var tick = 0
+    var override = 0
+    var fleeTicks = 0
+    var disturbed = false
+    var undisturbed = 0
+    var RETURN_HOME_TICKS = 5 * 60 * 10 // 5 minutes
+
+    function setFollowing(v) {
+        following = v
+        if (following) { disturbed = false; undisturbed = 0 }
+        if (cfg.rememberChoice) { try { localStorage.setItem(KEY, String(v)) } catch (e) {} }
+        paintToggle()
+    }
+
+    function measureHome() {
+        var el = cfg.home ? document.querySelector(cfg.home) : null
+        if (el) {
+            var r = el.getBoundingClientRect()
+            home = { x: r.left + r.width / 2 - px / 2, y: r.top + r.height / 2 - px / 2 }
+        } else {
+            home = { x: window.innerWidth * cfg.homeX - px / 2, y: window.innerHeight * cfg.homeY - px / 2 }
+        }
+        if (!pos) pos = { x: home.x, y: home.y }
+    }
+
+    function dirSet(dx, dy) {
+        var a = (Math.atan2(dy, dx) * 180) / Math.PI
+        if (a >= -22.5 && a < 22.5) return "E"
+        if (a >= 22.5 && a < 67.5) return "SE"
+        if (a >= 67.5 && a < 112.5) return "S"
+        if (a >= 112.5 && a < 157.5) return "SW"
+        if (a >= 157.5 || a < -157.5) return "W"
+        if (a >= -157.5 && a < -112.5) return "NW"
+        if (a >= -112.5 && a < -67.5) return "N"
+        return "NE"
+    }
+
+    var clamp = function (v, max) { return Math.min(max, Math.max(0, v)) }
+
+    function render() {
+        catEl.style.left = pos.x + "px"
+        catEl.style.top = pos.y + "px"
+        if (useSkin) {
+            var list = names[behavior]
+            catEl.style.backgroundImage = 'url("' + frameUrl(list[frame % list.length]) + '")'
+        } else {
+            var f = sheet[behavior][frame % sheet[behavior].length]
+            catEl.style.backgroundPosition = f[0] * px + "px " + f[1] * px + "px"
+        }
+    }
+
+    function step() {
+        tick++
+        var target = following ? { x: mouse.x - px / 2, y: mouse.y - px / 2 } : home
+        var toMx = mouse.x - (pos.x + px / 2)
+        var toMy = mouse.y - (pos.y + px / 2)
+        var mDist = Math.hypot(toMx, toMy)
+        var shouldFlee = !following && mDist <= cfg.fleeDistance
+
+        if (shouldFlee) {
+            fleeTicks = 4
+            disturbed = true
+            undisturbed = 0
+        } else if (fleeTicks > 0) {
+            fleeTicks--
+        } else if (!following && disturbed) {
+            if (++undisturbed >= RETURN_HOME_TICKS) { disturbed = false; undisturbed = 0 }
+        }
+
+        var maxX = Math.max(0, window.innerWidth - px)
+        var maxY = Math.max(0, window.innerHeight - px)
+
+        if (!following && fleeTicks > 0) {
+            var mv = Math.max(1, cfg.speed * cfg.fleeSpeed)
+            var len = Math.max(1, mDist)
+            var ex = -toMx / len
+            var ey = -toMy / len
+            var moved = Math.hypot(clamp(pos.x + ex * mv, maxX) - pos.x, clamp(pos.y + ey * mv, maxY) - pos.y)
+            if (moved < mv * 0.25) {
+                // cornered: slide along the wall instead
+                var a = { x: -ey, y: ex }
+                var b = { x: ey, y: -ex }
+                var dA = Math.hypot(clamp(pos.x + a.x * mv, maxX) - pos.x, clamp(pos.y + a.y * mv, maxY) - pos.y)
+                var dB = Math.hypot(clamp(pos.x + b.x * mv, maxX) - pos.x, clamp(pos.y + b.y * mv, maxY) - pos.y)
+                var p = dA >= dB ? a : b
+                ex = p.x
+                ey = p.y
+            }
+            pos.x = clamp(pos.x + ex * mv, maxX)
+            pos.y = clamp(pos.y + ey * mv, maxY)
+            behavior = dirSet(ex, ey)
+            frame = tick % 2
+            idleTime = 0
+            override = 0
+        } else {
+            if (!following && disturbed) target = { x: pos.x, y: pos.y } // stay put after being scared
+            var dx = target.x - pos.x
+            var dy = target.y - pos.y
+            var dist = Math.hypot(dx, dy)
+
+            if (dist > (following ? 48 : 4)) {
+                var m = Math.min(cfg.speed, dist)
+                pos.x = clamp(pos.x + (dx / dist) * m, maxX)
+                pos.y = clamp(pos.y + (dy / dist) * m, maxY)
+                behavior = dirSet(dx, dy)
+                frame = tick % 2
+                idleTime = 0
+                override = 0
+            } else {
+                idleTime++
+                if (override > 0) {
+                    override--
+                    frame = (frame + 1) % sheet[behavior].length
+                } else if (idleTime < 10) {
+                    behavior = "idle"; frame = 0
+                } else if (idleTime < 20) {
+                    behavior = "alert"; frame = 0
+                } else if (idleTime < 30) {
+                    behavior = "tired"; frame = 0
+                } else {
+                    var r = Math.random()
+                    if (!following && cfg.resting === "sit") {
+                        behavior = "idle"; override = 2
+                    } else if (r < 0.06) {
+                        behavior = "scratchSelf"; override = 9
+                    } else if (r < 0.08) {
+                        var walls = ["scratchWallN", "scratchWallS", "scratchWallE", "scratchWallW"]
+                        behavior = walls[Math.floor(Math.random() * walls.length)]
+                        override = 6
+                    } else {
+                        behavior = cfg.resting === "sit" ? "idle" : "sleeping"
+                        override = 12
+                    }
+                    frame = 0
+                    idleTime = 20
+                }
+            }
+        }
+        render()
+    }
+
+    function start() {
+        document.body.appendChild(catEl)
+        if (toggleWrap) document.body.appendChild(toggleWrap)
+        paintToggle()
+        measureHome()
+        render()
+
+        var onMove = function (e) { mouse.x = e.clientX; mouse.y = e.clientY }
+        window.addEventListener("mousemove", onMove, { passive: true })
+        window.addEventListener("pointerdown", onMove, { passive: true }) // taps on touch screens
+        window.addEventListener("resize", measureHome)
+        window.addEventListener("scroll", measureHome, { passive: true })
+
+        if (cfg.clickable) {
+            catEl.addEventListener("click", function () {
+                behavior = Math.random() > 0.5 ? "scratchSelf" : "alert"
+                frame = 0
+                override = 8
+                idleTime = 0
+                render()
+            })
+        }
+
+        setInterval(step, 100)
+    }
+
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start)
+    else start()
+})()
+
+</script>
 </body>
 </html>
