@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>try{var t=localStorage.getItem("by-yuliia-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Portfolio — Selected Work</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
@@ -184,13 +186,91 @@
   .tb-sep{ height:16px; }
   .tb-time{ font-size:13px; }
 
-  /* card tags: plain text with bullet dividers instead of circled pills */
-@media (prefers-color-scheme: dark){
-@media (prefers-color-scheme: dark){
+
+
+/* ---------- page doodle mode ---------- */
+#ddCanvas{ position:fixed; inset:0; width:100vw; height:100vh; z-index:-1; pointer-events:none; }
+body.dd-on #ddCanvas{ z-index:150; pointer-events:auto; cursor:crosshair; touch-action:none; }
+.dd-fab{
+  position:fixed; left:16px; bottom:16px; z-index:999; height:42px; display:inline-flex; align-items:center; gap:9px;
+  padding:0 18px 0 14px; border-radius:999px; font-family:inherit; font-size:13.5px; font-weight:600; cursor:pointer;
+  background:#fff; color:#1d1d1f; border:1px solid #eee; box-shadow:0 6px 24px rgba(0,0,0,.14);
+  transition:transform .25s cubic-bezier(.16,1,.3,1), box-shadow .2s ease;
+}
+.dd-fab:hover{ transform:translateY(-2px); box-shadow:0 10px 28px rgba(0,0,0,.2); }
+.dd-fab:focus-visible{ outline:2px solid #1d1d1f; outline-offset:3px; }
+.dd-fab svg{ width:20px; height:20px; flex:none; transform-origin:4px 20px; animation:pencilWiggle 3.2s ease-in-out infinite; }
+body.dd-on .dd-fab{ background:#1d1d1f; color:#fff; border-color:#1d1d1f; }
+body.dd-on .dd-fab svg{ animation:none; }
+@keyframes pencilWiggle{ 0%,70%,100%{ transform:rotate(0) } 76%{ transform:rotate(-14deg) } 84%{ transform:rotate(8deg) } 92%{ transform:rotate(-5deg) } }
+.dd-tools{
+  position:fixed; left:16px; bottom:68px; z-index:999; display:none; align-items:center; gap:8px; padding:8px 10px; border-radius:999px;
+  background:#fff; border:1px solid #eee; box-shadow:0 6px 24px rgba(0,0,0,.14);
+}
+body.dd-on .dd-tools{ display:flex; animation:fadeUp .35s ease both; }
+.dd-color{ width:24px; height:24px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 1.5px #ddd; cursor:pointer; padding:0; transition:transform .15s ease; }
+.dd-color:hover{ transform:scale(1.12); }
+.dd-color.on{ box-shadow:0 0 0 2px #1d1d1f; }
+.dd-btn{ font-family:inherit; font-size:12.5px; font-weight:700; color:#1d1d1f; background:#f3f3f5; border:0; border-radius:999px; padding:7px 12px; cursor:pointer; }
+.dd-btn:hover{ background:#e6e6ea; }
+.dd-sep{ width:1px; height:18px; background:#e3e3e6; margin:0 2px; }
+.dd-note{ position:fixed; left:50%; top:104px; transform:translateX(-50%); z-index:160; display:none; padding:8px 16px; border-radius:999px;
+  background:rgba(29,29,31,.88); color:#fff; font-size:13px; font-weight:600; pointer-events:none; white-space:nowrap; }
+body.dd-on .dd-note{ display:block; animation:ddNote 3.4s ease forwards; }
+@keyframes ddNote{ 0%{opacity:0} 10%,75%{opacity:1} 100%{opacity:0} }
+.contact .fline{ margin-top:34px; font-size:13.5px; color:var(--text-secondary); font-weight:600; }
+footer{ padding:30px 0 80px; }
+.dd-fab .dd-short{ display:none; }
+@media (max-width:520px){ .dd-fab .dd-long{ display:none; } .dd-fab .dd-short{ display:inline; } .dd-fab{ padding:0 14px; } .dd-tools{ gap:6px; padding:7px 8px; } .dd-note{ top:96px; font-size:12px; } }
+
+/* doodle button: secondary style */
+.dd-fab{ background:transparent; color:var(--text-secondary); border:1px solid var(--line); box-shadow:none; font-weight:600; opacity:.85;
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); }
+.dd-fab:hover{ color:var(--text); border-color:var(--text-secondary); opacity:1; box-shadow:none; background:var(--surface); }
+.dd-fab svg{ width:18px; height:18px; }
+body.dd-on .dd-fab{ background:var(--surface); color:var(--text); border-color:var(--text-secondary); opacity:1; }
+.dd-tools{ background:var(--card-bg); border-color:var(--line); }
+.dd-btn{ background:var(--surface); color:var(--text); }
+.dd-btn:hover{ background:var(--surface-2); }
+.dd-sep{ background:var(--line); }
+.dd-color{ border-color:var(--card-bg); box-shadow:0 0 0 1.5px var(--line); }
+.dd-color.on{ box-shadow:0 0 0 2px var(--text); }
+
+/* theme toggle */
+.tb-theme{ width:30px; height:30px; display:grid; place-items:center; border-radius:50%; border:0; background:transparent; color:var(--text-secondary); cursor:pointer; margin-left:6px; padding:0; transition:background .2s ease,color .2s ease; }
+.tb-theme:hover{ background:var(--surface-2); color:var(--text); }
+.tb-theme:focus-visible{ outline:2px solid var(--text); outline-offset:2px; }
+.tb-theme svg{ width:17px; height:17px; }
+
+
+/* ===== title: letters switch to serif on hover ===== */
+.fx-word{ display:inline-block; white-space:nowrap; }
+.fx-ch{ display:inline-block; text-align:center; color:var(--text); transition:transform .28s cubic-bezier(.16,1,.3,1); }
+.fx-ch.hot{ font-family:'Instrument Serif','Times New Roman',serif; font-style:italic; font-weight:400; transform:scale(1.14); }
+.fx-ch.warm{ font-family:'Instrument Serif','Times New Roman',serif; font-style:italic; font-weight:400; }
+
+/* subtitle styled like the PORTFOLIO eyebrow */
+.hero p{ font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--text-secondary); max-width:none; }
 </style>
 </head>
 <body>
 
+<canvas id="ddCanvas" aria-hidden="true"></canvas>
+<button class="dd-fab" id="ddFab" type="button" aria-pressed="false">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 013 3L8 19l-4 1z"/><path d="M14.5 6.5l3 3"/></svg>
+  <span id="ddLabel"><span class="dd-long">Grab a pencil, leave a doodle</span><span class="dd-short">Doodle</span></span>
+</button>
+<div class="dd-tools" id="ddTools" role="toolbar" aria-label="Doodle tools">
+  <button class="dd-color on" type="button" data-c="auto" aria-label="Ink" style="background:var(--text)"></button>
+  <button class="dd-color" type="button" data-c="#ff7a45" aria-label="Orange" style="background:#ff7a45"></button>
+  <button class="dd-color" type="button" data-c="#3b82f6" aria-label="Blue" style="background:#3b82f6"></button>
+  <button class="dd-color" type="button" data-c="#ec4899" aria-label="Pink" style="background:#ec4899"></button>
+  <span class="dd-sep"></span>
+  <button class="dd-btn" type="button" id="ddUndo">Undo</button>
+  <button class="dd-btn" type="button" id="ddClear">Clear</button>
+  <button class="dd-btn" type="button" id="ddSave">Save</button>
+</div>
+<div class="dd-note">Draw anywhere on the page — press Esc or Done to stop</div>
 <nav class="nav-pill">
   <a href="#top" class="active" data-spy="top">Work</a>
   <a href="#contact" data-spy="contact">Contact</a>
@@ -204,6 +284,7 @@
       <a class="tb-link" data-extra href="https://t.me/JuliaMarkovych" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4L3 11l6 2.2L11 20l3-4 5 3.8L21 4z"/><path d="M9 13.2L21 4"/></svg></a>
       <span class="tb-sep" aria-hidden="true"></span>
       <span class="tb-time"><time id="tbDate" class="tb-date"></time><time id="tbTime"></time></span>
+      <button class="tb-theme" id="tbTheme" type="button" aria-label="Switch to dark mode" title="Switch theme"></button>
     </div>
   </div>
 </header>
@@ -212,7 +293,7 @@
 <header class="hero wrap" id="top">
   <div class="eyebrow">Portfolio</div>
   <h1>Product &amp; UI/UX design, shipped under real constraints.</h1>
-  <p>Two recent case studies — a legal-tech platform rebuilt solo against a hard deadline, and a mobile learning app designed and validated mobile-first from day one.</p>
+  <p>Selected work · More projects available on request</p>
 </header>
 
 <section class="work">
@@ -291,11 +372,7 @@
   </div>
 </section>
 
-<footer>
-  <div class="wrap">
-    <div class="fline">Selected work · More projects available on request</div>
-  </div>
-</footer>
+<footer aria-hidden="true"></footer>
 
 <script>
   const reveals = document.querySelectorAll('.reveal');
@@ -738,6 +815,92 @@
     addEventListener('scroll', place, {passive:true}); addEventListener('resize', place); addEventListener('load', place);
     place();
   })();
+</script>
+<script>
+(function(){
+  var cv=document.getElementById('ddCanvas'); if(!cv) return;
+  var ctx=cv.getContext('2d'), fab=document.getElementById('ddFab'), lab=document.getElementById('ddLabel');
+  var longT=lab.querySelector('.dd-long'), shortT=lab.querySelector('.dd-short');
+  var strokes=[], cur=null, color='auto', on=false, KEY='by-yuliia-doodles-v1', raf=0, dark=false;
+  try{ strokes=JSON.parse(localStorage.getItem(KEY)||'[]')||[]; }catch(e){ strokes=[]; }
+  function theme(){ var m=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches, a=document.documentElement.getAttribute('data-theme'); return a?a==='dark':m; }
+  function inkOf(s){ return s.c==='auto' ? (theme()?'#f2f2f3':'#1d1d1f') : s.c; }
+  function size(){ var d=Math.min(window.devicePixelRatio||1,2); cv.width=Math.round(innerWidth*d); cv.height=Math.round(innerHeight*d); ctx.setTransform(d,0,0,d,0,0); draw(); }
+  function X(x){ return x+innerWidth/2; } function Y(y){ return y-scrollY; }
+  function stroke(s){
+    ctx.strokeStyle=ctx.fillStyle=inkOf(s); ctx.lineWidth=3.2; ctx.lineCap=ctx.lineJoin='round';
+    var p=s.p; if(!p.length) return;
+    if(p.length===1){ ctx.beginPath(); ctx.arc(X(p[0][0]),Y(p[0][1]),1.7,0,6.3); ctx.fill(); return; }
+    ctx.beginPath(); ctx.moveTo(X(p[0][0]),Y(p[0][1])); for(var i=1;i<p.length;i++) ctx.lineTo(X(p[i][0]),Y(p[i][1])); ctx.stroke();
+  }
+  function draw(){ ctx.clearRect(0,0,innerWidth,innerHeight); strokes.forEach(stroke); if(cur) stroke(cur); }
+  function sched(){ if(!raf) raf=requestAnimationFrame(function(){ raf=0; draw(); }); }
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(strokes.slice(-400))); }catch(e){} }
+  function pt(e){ return [Math.round((e.clientX-innerWidth/2)*10)/10, Math.round((e.clientY+scrollY)*10)/10]; }
+  function setOn(v){
+    on=v; document.body.classList.toggle('dd-on',on); fab.setAttribute('aria-pressed',on);
+    var narrow=innerWidth<=520;
+    longT.textContent=on?'Done':'Grab a pencil, leave a doodle'; shortT.textContent=on?'Done':'Doodle'; sched();
+  }
+  fab.addEventListener('click',function(){ setOn(!on); });
+  addEventListener('keydown',function(e){ if(e.key==='Escape'&&on) setOn(false); });
+  cv.addEventListener('pointerdown',function(e){ if(!on) return; cur={c:color,p:[pt(e)]}; cv.setPointerCapture(e.pointerId); sched(); });
+  cv.addEventListener('pointermove',function(e){ if(!cur) return; cur.p.push(pt(e)); sched(); });
+  function end(){ if(!cur) return; strokes.push(cur); cur=null; save(); sched(); }
+  cv.addEventListener('pointerup',end); cv.addEventListener('pointercancel',end);
+  addEventListener('scroll',sched,{passive:true}); addEventListener('resize',size);
+  document.querySelectorAll('.dd-color').forEach(function(b){ b.addEventListener('click',function(){
+    document.querySelectorAll('.dd-color').forEach(function(x){ x.classList.remove('on'); }); b.classList.add('on'); color=b.dataset.c; }); });
+  document.getElementById('ddUndo').addEventListener('click',function(){ strokes.pop(); save(); sched(); });
+  document.getElementById('ddClear').addEventListener('click',function(){ strokes=[]; save(); sched(); });
+  document.getElementById('ddSave').addEventListener('click',function(){
+    var o=document.createElement('canvas'); o.width=cv.width; o.height=cv.height; var c=o.getContext('2d');
+    c.fillStyle=getComputedStyle(document.body).backgroundColor||'#fff'; c.fillRect(0,0,o.width,o.height); c.drawImage(cv,0,0);
+    var a=document.createElement('a'); a.download='my-doodle.png'; a.href=o.toDataURL('image/png'); a.click(); });
+  setOn(false); size();
+})();
+</script>
+<script>
+(function(){
+  var b=document.getElementById('tbTheme'); if(!b) return;
+  var SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  var MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 019.8 3.5 8.5 8.5 0 1020.5 14.2z"/></svg>';
+  var mq=window.matchMedia('(prefers-color-scheme: dark)');
+  function eff(){ var a=document.documentElement.getAttribute('data-theme'); return a?a:(mq.matches?'dark':'light'); }
+  function paint(){ var d=eff()==='dark'; b.innerHTML=d?SUN:MOON; b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode'); b.title=d?'Light mode':'Dark mode'; }
+  b.addEventListener('click',function(){ var n=eff()==='dark'?'light':'dark'; document.documentElement.setAttribute('data-theme',n); try{ localStorage.setItem('by-yuliia-theme',n); }catch(e){} paint(); window.dispatchEvent(new Event('scroll')); });
+  mq.addEventListener&&mq.addEventListener('change',paint); paint();
+})();
+</script>
+<script>
+(function(){
+  var h1=document.querySelector('.hero h1'); if(!h1||h1.dataset.fx) return; h1.dataset.fx='1';
+  h1.setAttribute('aria-label',h1.textContent.trim());
+  (function walk(node){
+    Array.prototype.slice.call(node.childNodes).forEach(function(n){
+      if(n.nodeType===3){
+        var frag=document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(function(part){
+          if(!part) return;
+          if(/^\s+$/.test(part)){ frag.appendChild(document.createTextNode(' ')); return; }
+          var w=document.createElement('span'); w.className='fx-word'; w.setAttribute('aria-hidden','true');
+          Array.prototype.forEach.call(part,function(ch){ var s=document.createElement('span'); s.className='fx-ch'; s.textContent=ch; w.appendChild(s); });
+          frag.appendChild(w);
+        });
+        n.parentNode.replaceChild(frag,n);
+      } else if(n.nodeType===1) walk(n);
+    });
+  })(h1);
+  var chars=Array.prototype.slice.call(h1.querySelectorAll('.fx-ch')), timers=new Map();
+  function lock(){ chars.forEach(function(c){ c.style.width=''; }); var ws=chars.map(function(c){ return c.getBoundingClientRect().width; }); chars.forEach(function(c,i){ c.style.width=ws[i]+'px'; }); }
+  ((document.fonts&&document.fonts.ready)||Promise.resolve()).then(lock);
+  var rt; addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(lock,150); });
+  function on(c){ clearTimeout(timers.get(c)); c.classList.remove('warm'); c.classList.add('hot');
+    var i=chars.indexOf(c); [i-1,i+1].forEach(function(k){ var n=chars[k]; if(n&&!n.classList.contains('hot')){ n.classList.add('warm'); clearTimeout(timers.get(n)); timers.set(n,setTimeout(function(){ n.classList.remove('warm'); },420)); } }); }
+  function off(c){ timers.set(c,setTimeout(function(){ c.classList.remove('hot'); },380)); }
+  h1.addEventListener('pointerover',function(e){ var c=e.target.closest&&e.target.closest('.fx-ch'); if(c) on(c); });
+  h1.addEventListener('pointerout',function(e){ var c=e.target.closest&&e.target.closest('.fx-ch'); if(c) off(c); });
+})();
 </script>
 </body>
 </html>
